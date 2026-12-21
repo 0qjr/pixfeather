@@ -9,6 +9,7 @@ from pixfeather.errors import PixfeatherError
 
 READ_FORMATS = ("JPEG", "PNG", "WEBP")
 ANIMATED_FORMATS = {"PNG", "WEBP"}
+DEFAULT_QUALITIES = {"webp": 80, "avif": 60}
 MAXIMUM_SIDES = {"webp": 16383, "avif": 65535}
 HIGH_DEPTH_MODES = {"I", "I;16", "I;16B", "I;16L", "I;16N"}
 HIGH_DEPTH_STEP = 257

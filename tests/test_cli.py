@@ -65,6 +65,18 @@ def test_dry_run_gives_real_sizes_without_writing(photos, web, save_image, capsy
     assert capsys.readouterr().out.splitlines()[:-1] == announced[:-1]
 
 
+def test_default_quality_depends_on_the_format(photos, web, save_image):
+    save_image("photo.png")
+
+    main([str(photos), "--format", "webp,avif"])
+    main([str(photos), "--format", "webp", "--quality", "80", "--output", str(web / "webp")])
+    main([str(photos), "--format", "avif", "--quality", "60", "--output", str(web / "avif")])
+
+    for kind in ("webp", "avif"):
+        expected = (web / kind / f"photo.{kind}").read_bytes()
+        assert (web / f"photo.{kind}").read_bytes() == expected
+
+
 def test_existing_files_are_kept_without_force(photos, web, save_image, capsys):
     save_image("photo.png")
     web.mkdir()

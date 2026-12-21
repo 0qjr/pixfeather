@@ -6,7 +6,7 @@ from pathlib import Path, PurePath
 
 from PIL import Image
 
-from pixfeather.convert import encode_image, load_image, resize_image
+from pixfeather.convert import DEFAULT_QUALITIES, encode_image, load_image, resize_image
 from pixfeather.errors import PixfeatherError
 from pixfeather.sources import Source
 
@@ -16,7 +16,7 @@ MAXIMUM_WORKERS = 8
 @dataclass(frozen=True)
 class Settings:
     formats: tuple[str, ...]
-    quality: int
+    quality: int | None
     maximum_width: int | None
     widths: tuple[int, ...]
     is_dry_run: bool
@@ -102,7 +102,7 @@ def convert_version(
     if path.exists() and not settings.replaces_files:
         size = path.stat().st_size
         return Output(relative_path, image_format, *image.size, size, already_existed=True)
-    content = encode_image(image, image_format, settings.quality)
+    content = encode_image(image, image_format, settings.quality or DEFAULT_QUALITIES[image_format])
     if not settings.is_dry_run:
         write_file(path, content)
     return Output(relative_path, image_format, *image.size, len(content))

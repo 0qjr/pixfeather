@@ -16,7 +16,6 @@ from pixfeather.translation import LANGUAGES, detect_system_language, translate
 SUCCESS = 0
 CONVERSION_FAILED = 1
 EXECUTION_ERROR = 2
-DEFAULT_QUALITY = 80
 SKIPPED_IMAGES = {"animated_image"}
 
 
@@ -43,7 +42,6 @@ def build_parser(language: str) -> argparse.ArgumentParser:
     parser.add_argument(
         "--quality",
         type=build_number_reader(language, maximum=100),
-        default=DEFAULT_QUALITY,
         help=help_for("quality"),
     )
     size = parser.add_mutually_exclusive_group()

@@ -3,7 +3,7 @@
   "help_path": "dossier qui contient les images",
   "help_output": "dossier de sortie (par défaut : le nom du dossier suivi de -web)",
   "help_format": "webp, avif ou webp,avif (par défaut : webp)",
-  "help_quality": "qualité de 1 à 100 (par défaut : 80)",
+  "help_quality": "qualité de 1 à 100 (par défaut : 80 pour webp, 60 pour avif)",
   "help_max_width": "réduire à cette largeur les images plus larges, en pixels",
   "help_widths": "créer plusieurs largeurs, par exemple 480,960,1920",
   "help_html": "écrire les balises picture dans pictures.html",

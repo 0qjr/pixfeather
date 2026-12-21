@@ -3,7 +3,7 @@
   "help_path": "folder that contains the images",
   "help_output": "output folder (default: the folder name followed by -web)",
   "help_format": "webp, avif or webp,avif (default: webp)",
-  "help_quality": "quality from 1 to 100 (default: 80)",
+  "help_quality": "quality from 1 to 100 (default: 80 for webp, 60 for avif)",
   "help_max_width": "reduce wider images to this width, in pixels",
   "help_widths": "create several widths, for example 480,960,1920",
   "help_html": "write the picture tags to pictures.html",
